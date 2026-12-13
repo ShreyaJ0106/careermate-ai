@@ -255,7 +255,7 @@ export default function SkillHubView({ profile, jobs }) {
                     setQuizResult(null);
                   }}
                 >
-                  <div>
+                  <div style={{ minWidth: 0, flex: 1 }}>
                     <div style={{ fontWeight: 600 }}>{skill.skill_name}</div>
                     <div className="muted" style={{ fontSize: "0.75rem" }}>
                       Priority: {skill.priority_label}
