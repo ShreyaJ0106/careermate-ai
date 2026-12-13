@@ -263,11 +263,11 @@ export default function AdminDashboardView() {
                 <h3 style={{ margin: 0 }}>Users &amp; Role Management ({users.length})</h3>
                 <form onSubmit={handleUserFilterSubmit} style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
                   <input
+                    className="admin-search-input"
                     aria-label="Search users by name or email"
                     placeholder="Search name or email..."
                     value={userQuery}
                     onChange={(e) => setUserQuery(e.target.value)}
-                    style={{ width: "200px" }}
                   />
                   <select
                     aria-label="Filter users by role"

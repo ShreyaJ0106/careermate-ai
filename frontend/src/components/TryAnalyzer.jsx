@@ -377,7 +377,7 @@ export default function TryAnalyzer({
                       value={jobUrl}
                       onChange={(e) => setJobUrl(e.target.value)}
                       placeholder="Optional: paste a job posting URL to auto-import JD..."
-                      style={{ flex: 1, minWidth: "220px" }}
+                      style={{ flex: 1, minWidth: "min(220px, 100%)" }}
                     />
                     <button type="button" className="btn btn-secondary btn-sm" onClick={handleImportJobUrl} disabled={loading || !jobUrl.trim()}>
                       Import URL

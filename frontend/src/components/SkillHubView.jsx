@@ -395,7 +395,7 @@ export default function SkillHubView({ profile, jobs }) {
                         value={githubUrl}
                         onChange={(e) => setGithubUrl(e.target.value)}
                         placeholder="https://github.com/username/repository"
-                        style={{ flex: 1, minWidth: "220px" }}
+                        style={{ flex: 1, minWidth: "min(220px, 100%)" }}
                       />
                       <button type="submit" className="btn btn-secondary">Verify GitHub Repo</button>
                     </div>

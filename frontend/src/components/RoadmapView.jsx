@@ -224,7 +224,7 @@ export default function RoadmapView({ profile, jobs }) {
                       {activeRoadmap.stats.hours_completed}h logged · {activeRoadmap.stats.projects_submitted} projects submitted
                     </p>
                   </div>
-                  <div style={{ minWidth: "220px" }}>
+                  <div style={{ minWidth: "min(220px, 100%)", flex: "1 1 220px" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.84rem", marginBottom: "0.3rem" }}>
                       <span>Overall Progress</span>
                       <strong>{activeRoadmap.stats.overall_percentage}%</strong>
@@ -288,7 +288,7 @@ export default function RoadmapView({ profile, jobs }) {
                               placeholder="https://github.com/your-project-link"
                               value={projectDrafts[task.id] ?? task.project_submission_url ?? ""}
                               onChange={(e) => setProjectDrafts({ ...projectDrafts, [task.id]: e.target.value })}
-                              style={{ flex: 1, minWidth: "220px" }}
+                              style={{ flex: 1, minWidth: "min(220px, 100%)" }}
                             />
                             <button type="button" className="btn btn-sm" onClick={() => submitProjectLink(task.id)}>
                               Submit Link
