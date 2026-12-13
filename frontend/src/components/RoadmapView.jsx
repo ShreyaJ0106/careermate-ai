@@ -170,8 +170,8 @@ export default function RoadmapView({ profile, jobs }) {
               <h3>Create Weekly Learning Plan</h3>
               <form onSubmit={handleGenerate} className="grid-3" style={{ alignItems: "end" }}>
                 <div className="field">
-                  <label htmlFor="rm-role">Target Role</label>
-                  <input id="rm-role" value={targetRole} onChange={(e) => setTargetRole(e.target.value)} />
+                  <label htmlFor="rm-role">Target Role<span className="required-star" aria-hidden="true">*</span></label>
+                  <input required id="rm-role" value={targetRole} onChange={(e) => setTargetRole(e.target.value)} />
                 </div>
                 <div className="field">
                   <label htmlFor="rm-hours">Hours / Week</label>

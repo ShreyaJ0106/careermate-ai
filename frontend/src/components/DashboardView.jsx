@@ -318,16 +318,16 @@ export default function DashboardView({ jobs, onNavigate, onProfileUpdated }) {
             <h3>Add Offer to Compare</h3>
             <form onSubmit={handleAddOffer} className="grid-4" style={{ alignItems: "end" }}>
               <div className="field">
-                <label>Company</label>
+                <label>Company<span className="required-star" aria-hidden="true">*</span></label>
                 <input required value={offerForm.company_name} onChange={(e) => setOfferForm({ ...offerForm, company_name: e.target.value })} placeholder="Stripe" />
               </div>
               <div className="field">
-                <label>Role</label>
+                <label>Role<span className="required-star" aria-hidden="true">*</span></label>
                 <input required value={offerForm.role_title} onChange={(e) => setOfferForm({ ...offerForm, role_title: e.target.value })} placeholder="Backend Engineer" />
               </div>
               <div className="field">
-                <label>Base Salary</label>
-                <input type="number" min={0} value={offerForm.base_salary} onChange={(e) => setOfferForm({ ...offerForm, base_salary: e.target.value })} />
+                <label>Base Salary<span className="required-star" aria-hidden="true">*</span></label>
+                <input required type="number" min={0} value={offerForm.base_salary} onChange={(e) => setOfferForm({ ...offerForm, base_salary: e.target.value })} />
               </div>
               <div className="field">
                 <label>Bonus + Equity / yr</label>
@@ -409,11 +409,11 @@ export default function DashboardView({ jobs, onNavigate, onProfileUpdated }) {
             <p className="muted">Track Day 0 → Day 4 → Day 10 follow-ups with ready-to-send outreach messages.</p>
             <form onSubmit={handleAddOutreach} className="grid-4" style={{ alignItems: "end" }}>
               <div className="field">
-                <label>Company</label>
+                <label>Company<span className="required-star" aria-hidden="true">*</span></label>
                 <input required value={outreachForm.company_name} onChange={(e) => setOutreachForm({ ...outreachForm, company_name: e.target.value })} placeholder="Stripe" />
               </div>
               <div className="field">
-                <label>Role</label>
+                <label>Role<span className="required-star" aria-hidden="true">*</span></label>
                 <input required value={outreachForm.role_title} onChange={(e) => setOutreachForm({ ...outreachForm, role_title: e.target.value })} placeholder="Backend Engineer" />
               </div>
               <div className="field">

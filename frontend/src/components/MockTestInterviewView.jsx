@@ -759,8 +759,8 @@ export default function MockTestInterviewView({ jobs, initialJobId = "" }) {
                   <input value={companyName} onChange={(e) => setCompanyName(e.target.value)} placeholder="Acme Tech" />
                 </div>
                 <div className="field" style={{ marginBottom: 0 }}>
-                  <label>Target Role</label>
-                  <input value={roleTitle} onChange={(e) => setRoleTitle(e.target.value)} />
+                  <label>Target Role<span className="required-star" aria-hidden="true">*</span></label>
+                  <input required value={roleTitle} onChange={(e) => setRoleTitle(e.target.value)} />
                 </div>
                 <button type="submit" className="btn">Start 3-Round Loop</button>
               </form>

@@ -241,7 +241,7 @@ export default function AuthView({ onAuthenticated, embedded = false, initialMod
             {!resetRequested ? (
               <form onSubmit={handleForgotSubmit}>
                 <div className="field">
-                  <label htmlFor="reset-email">Account Email Address</label>
+                  <label htmlFor="reset-email">Account Email Address<span className="required-star" aria-hidden="true">*</span></label>
                   <input
                     id="reset-email"
                     type="email"
@@ -264,7 +264,7 @@ export default function AuthView({ onAuthenticated, embedded = false, initialMod
                 )}
 
                 <div className="field">
-                  <label htmlFor="reset-token">Reset Code</label>
+                  <label htmlFor="reset-token">Reset Code<span className="required-star" aria-hidden="true">*</span></label>
                   <input
                     id="reset-token"
                     type="text"
@@ -276,7 +276,7 @@ export default function AuthView({ onAuthenticated, embedded = false, initialMod
                 </div>
 
                 <div className="field">
-                  <label htmlFor="new-password">New Secure Password</label>
+                  <label htmlFor="new-password">New Secure Password<span className="required-star" aria-hidden="true">*</span></label>
                   <PasswordInput
                     id="new-password"
                     showPassword={showPassword}
@@ -290,7 +290,7 @@ export default function AuthView({ onAuthenticated, embedded = false, initialMod
                 </div>
 
                 <div className="field">
-                  <label htmlFor="confirm-password">Confirm New Password</label>
+                  <label htmlFor="confirm-password">Confirm New Password<span className="required-star" aria-hidden="true">*</span></label>
                   <PasswordInput
                     id="confirm-password"
                     showPassword={showPassword}
@@ -332,7 +332,7 @@ export default function AuthView({ onAuthenticated, embedded = false, initialMod
           <form onSubmit={handleAuthSubmit}>
             {mode === "register" && (
               <div className="field">
-                <label htmlFor="full-name">Full Name</label>
+                <label htmlFor="full-name">Full Name<span className="required-star" aria-hidden="true">*</span></label>
                 <input
                   id="full-name"
                   type="text"
@@ -345,7 +345,7 @@ export default function AuthView({ onAuthenticated, embedded = false, initialMod
             )}
 
             <div className="field">
-              <label htmlFor="email">Email Address</label>
+              <label htmlFor="email">Email Address<span className="required-star" aria-hidden="true">*</span></label>
               <input
                 id="email"
                 type="email"
@@ -358,7 +358,7 @@ export default function AuthView({ onAuthenticated, embedded = false, initialMod
 
             <div className="field">
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem" }}>
-                <label htmlFor="password" style={{ marginBottom: 0 }}>Password</label>
+                <label htmlFor="password" style={{ marginBottom: 0 }}>Password<span className="required-star" aria-hidden="true">*</span></label>
                 {mode === "login" && (
                   <button
                     type="button"

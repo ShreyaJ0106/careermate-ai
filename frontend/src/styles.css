@@ -949,6 +949,16 @@ a:focus-visible {
   font-weight: 500;
 }
 
+.required-star {
+  color: #dc2626;
+  font-weight: 700;
+  margin-left: 0.2rem;
+}
+
+[data-theme="dark"] .required-star {
+  color: #f87171;
+}
+
 input,
 select,
 textarea {

@@ -276,7 +276,7 @@ export default function TryAnalyzer({
             />
             <div>
               <div className="try-resume-head">
-                <span className="try-label">Your resume</span>
+                <span className="try-label">Your resume<span className="required-star" aria-hidden="true">*</span></span>
                 <div className="seg-toggle" role="tablist" aria-label="Resume input method">
                   <button
                     type="button"
@@ -385,7 +385,7 @@ export default function TryAnalyzer({
                   </div>
                 )}
                 <label htmlFor="try-jd" className="try-label" style={{ display: "block", marginBottom: "0.4rem" }}>
-                  Job description
+                  Job description<span className="required-star" aria-hidden="true">*</span>
                 </label>
                 <textarea
                   id="try-jd"
