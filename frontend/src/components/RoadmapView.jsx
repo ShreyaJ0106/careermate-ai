@@ -87,6 +87,11 @@ export default function RoadmapView({ profile, jobs }) {
   async function submitProjectLink(taskId) {
     const url = (projectDrafts[taskId] || "").trim();
     if (!url) return;
+    if (!/^https?:\/\/\S+/i.test(url)) {
+      setError("Please enter a valid project URL starting with http:// or https://.");
+      return;
+    }
+    setError("");
     try {
       const updated = await api.updateRoadmapTask(taskId, { project_submission_url: url });
       setActiveRoadmap(updated);

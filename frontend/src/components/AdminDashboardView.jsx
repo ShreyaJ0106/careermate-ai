@@ -104,7 +104,15 @@ export default function AdminDashboardView() {
       {error && <div className="alert alert-error" role="alert">{error}</div>}
 
       {loading && !overview ? (
-        <div className="card">Loading admin metrics...</div>
+        <div className="grid-4" aria-busy="true" aria-label="Loading admin metrics">
+          {[1, 2, 3, 4].map((n) => (
+            <div key={n} className="card">
+              <div className="skeleton" style={{ height: 14, width: "60%", marginBottom: 12 }} />
+              <div className="skeleton" style={{ height: 30, width: "40%", marginBottom: 8 }} />
+              <div className="skeleton" style={{ height: 12, width: "80%" }} />
+            </div>
+          ))}
+        </div>
       ) : (
         overview && (
           <div className="stack">
@@ -225,6 +233,46 @@ export default function AdminDashboardView() {
                 </div>
               </div>
             </section>
+
+            {/* 7-Day Trend Mini-Charts */}
+            {Array.isArray(overview.trends_7d) && overview.trends_7d.length > 0 && (() => {
+              const days = overview.trends_7d;
+              const maxTry = Math.max(1, ...days.map((d) => d.try_runs || 0));
+              const maxSignup = Math.max(1, ...days.map((d) => d.signups || 0));
+              const maxAi = Math.max(1, ...days.map((d) => d.ai_calls || 0));
+              const maxErr = Math.max(1, ...days.map((d) => d.errors || 0));
+              const charts = [
+                { title: "Signups (7d)", key: "signups", max: maxSignup, danger: false },
+                { title: "Public /try Runs (7d)", key: "try_runs", max: maxTry, danger: false },
+                { title: "AI Calls (7d)", key: "ai_calls", max: maxAi, danger: false },
+                { title: "Telemetry Errors (7d)", key: "errors", max: maxErr, danger: true },
+              ];
+              return (
+                <section className="card">
+                  <h3>7-Day Activity Trends</h3>
+                  <div className="grid-4">
+                    {charts.map((ch) => (
+                      <div key={ch.key} className="card-soft">
+                        <div style={{ fontWeight: 600, fontSize: "0.85rem", marginBottom: "0.35rem" }}>{ch.title}</div>
+                        <div className="trend-bars">
+                          {days.map((d) => {
+                            const val = d[ch.key] || 0;
+                            const pct = val > 0 ? Math.max(12, Math.round((val / ch.max) * 100)) : 4;
+                            return (
+                              <div key={d.date} className="trend-col" title={`${d.label}: ${val}`}>
+                                <span style={{ fontSize: "0.68rem", fontWeight: 600 }}>{val}</span>
+                                <div className={`trend-bar ${ch.danger ? "danger" : ""}`} style={{ height: `${pct}%` }} />
+                                <span className="muted" style={{ fontSize: "0.62rem" }}>{d.label.split(" ")[1]}</span>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              );
+            })()}
 
             {/* Feature Usage */}
             <section className="card">

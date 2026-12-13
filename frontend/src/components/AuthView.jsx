@@ -1,78 +1,10 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { api, setStoredToken } from "../api";
-
-const PASSWORD_RULES = [
-  { id: "len", label: "At least 8 characters", test: (p) => p.length >= 8 },
-  { id: "upper", label: "At least 1 uppercase letter (A-Z)", test: (p) => /[A-Z]/.test(p) },
-  { id: "lower", label: "At least 1 lowercase letter (a-z)", test: (p) => /[a-z]/.test(p) },
-  { id: "digit", label: "At least 1 number (0-9)", test: (p) => /[0-9]/.test(p) },
-  { id: "special", label: "At least 1 special character (!@#$...)", test: (p) => /[^A-Za-z0-9\s]/.test(p) },
-  { id: "nospace", label: "No spaces", test: (p) => p.length > 0 && !/\s/.test(p) },
-];
-
-function evaluatePassword(password) {
-  const checks = PASSWORD_RULES.map((rule) => ({ ...rule, passed: rule.test(password) }));
-  return { checks, valid: checks.every((c) => c.passed) };
-}
-
-function PasswordStrengthChecklist({ password }) {
-  const { checks } = evaluatePassword(password);
-  return (
-    <ul
-      aria-label="Password strength requirements"
-      style={{
-        listStyle: "none",
-        padding: "0.55rem 0.75rem",
-        margin: "0.45rem 0 0",
-        borderRadius: "8px",
-        background: "var(--surface-soft, rgba(99, 102, 241, 0.06))",
-        fontSize: "0.78rem",
-        display: "grid",
-        gap: "0.22rem",
-      }}
-    >
-      {checks.map((rule) => (
-        <li
-          key={rule.id}
-          style={{
-            color: rule.passed ? "var(--success, #16a34a)" : "var(--muted, #64748b)",
-            fontWeight: rule.passed ? 600 : 400,
-          }}
-        >
-          {rule.passed ? "✓" : "○"} {rule.label}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function PasswordInput({ id, value, onChange, showPassword, onToggleShow, placeholder, minLength, required = true }) {
-  return (
-    <div className="password-input-wrap">
-      <input
-        id={id}
-        type={showPassword ? "text" : "password"}
-        required={required}
-        minLength={minLength}
-        value={value}
-        onChange={onChange}
-        placeholder={placeholder}
-        style={{ paddingRight: "2.65rem" }}
-      />
-      <button
-        type="button"
-        className="password-eye-btn"
-        aria-label={showPassword ? "Hide password" : "Show password"}
-        title={showPassword ? "Hide password" : "Show password"}
-        onClick={onToggleShow}
-      >
-        {showPassword ? "🙈" : "👁️"}
-      </button>
-    </div>
-  );
-}
+import { useI18n } from "../i18n";
+import { evaluatePassword, PasswordInput, PasswordStrengthChecklist } from "./PasswordField";
 
 export default function AuthView({ onAuthenticated, embedded = false, initialMode = "login" }) {
+  const { t } = useI18n();
   const [mode, setMode] = useState(initialMode); // login | register | forgot
   const [email, setEmail] = useState("");
   const [fullName, setFullName] = useState("");
@@ -89,6 +21,16 @@ export default function AuthView({ onAuthenticated, embedded = false, initialMod
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [slowNotice, setSlowNotice] = useState(false);
+
+  useEffect(() => {
+    if (!loading) {
+      setSlowNotice(false);
+      return;
+    }
+    const id = setTimeout(() => setSlowNotice(true), 4000);
+    return () => clearTimeout(id);
+  }, [loading]);
 
   function switchMode(nextMode) {
     setMode(nextMode);
@@ -192,7 +134,7 @@ export default function AuthView({ onAuthenticated, embedded = false, initialMod
           <div className="brand-row">
             <img src="/careermate-logo.jpg" alt="CareerMate AI logo" className="brand-logo" style={{ width: 48, height: 48 }} />
             <div>
-              <h1 id="auth-heading">CareerMate AI</h1>
+              <h1 id="auth-heading">{t("brandName")}</h1>
             </div>
           </div>
         </div>
@@ -205,7 +147,7 @@ export default function AuthView({ onAuthenticated, embedded = false, initialMod
             className={`tab-btn ${mode === "login" ? "active" : ""}`}
             onClick={() => switchMode("login")}
           >
-            Sign In
+            {t("signIn")}
           </button>
           <button
             type="button"
@@ -214,9 +156,13 @@ export default function AuthView({ onAuthenticated, embedded = false, initialMod
             className={`tab-btn ${mode === "register" ? "active" : ""}`}
             onClick={() => switchMode("register")}
           >
-            Create Account
+            {t("createAccount")}
           </button>
         </div>
+
+        <p className="muted" style={{ fontSize: "0.78rem", margin: "0 0 0.75rem" }}>
+          {t("requiredLegend")}
+        </p>
 
         {error && (
           <div className="alert alert-error" role="alert">
@@ -226,6 +172,11 @@ export default function AuthView({ onAuthenticated, embedded = false, initialMod
         {notice && (
           <div className="alert alert-success" role="status" aria-live="polite">
             {notice}
+          </div>
+        )}
+        {slowNotice && (
+          <div className="alert alert-info" role="status" aria-live="polite">
+            {t("wakingServer")}
           </div>
         )}
 
@@ -301,7 +252,7 @@ export default function AuthView({ onAuthenticated, embedded = false, initialMod
                     placeholder="Re-enter your new password"
                   />
                   {confirmPassword && confirmPassword !== newPassword && (
-                    <div style={{ color: "var(--danger, #dc2626)", fontSize: "0.78rem", marginTop: "0.25rem" }}>
+                    <div style={{ color: "var(--danger-text, #dc2626)", fontSize: "0.78rem", marginTop: "0.25rem" }}>
                       Passwords do not match.
                     </div>
                   )}
@@ -397,7 +348,7 @@ export default function AuthView({ onAuthenticated, embedded = false, initialMod
               style={{ width: "100%", justifyContent: "center" }}
               disabled={loading || (mode === "register" && !passwordEvaluation.valid)}
             >
-              {loading ? "Please wait..." : mode === "login" ? "Sign In" : "Create Account & Continue"}
+              {loading ? "Please wait..." : mode === "login" ? t("signIn") : "Create Account & Continue"}
             </button>
           </form>
         )}

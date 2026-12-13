@@ -117,7 +117,12 @@ export default function SkillHubView({ profile, jobs }) {
 
   async function handleVerifyGitHub(e) {
     e.preventDefault();
-    if (!selectedSkill || !githubUrl.trim()) return;
+    const trimmed = githubUrl.trim();
+    if (!selectedSkill || !trimmed) return;
+    if (!/^https?:\/\/(www\.)?github\.com\/[^/\s]+\/[^/\s]+/i.test(trimmed)) {
+      setError("Please enter a valid GitHub repository URL (e.g. https://github.com/user/repo).");
+      return;
+    }
     setError("");
     try {
       const res = await api.verifyGitHubRepo(selectedSkill.skill_id, githubUrl.trim());

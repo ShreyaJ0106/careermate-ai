@@ -53,12 +53,17 @@ async function request(path, options = {}) {
 }
 
 export const api = {
+  // Health / Cold-start wake ping
+  wakeBackend: () => fetch(`${API_BASE}/health`).catch(() => null),
+
   // Auth
   register: (payload) => request("/auth/register", { method: "POST", body: JSON.stringify(payload) }),
   login: (payload) => request("/auth/login", { method: "POST", body: JSON.stringify(payload) }),
   forgotPassword: (email) => request("/auth/forgot-password", { method: "POST", body: JSON.stringify({ email }) }),
   resetPassword: (payload) => request("/auth/reset-password", { method: "POST", body: JSON.stringify(payload) }),
   me: () => request("/auth/me"),
+  updateAccount: (payload) => request("/auth/me", { method: "PATCH", body: JSON.stringify(payload) }),
+  changePassword: (payload) => request("/auth/change-password", { method: "POST", body: JSON.stringify(payload) }),
 
   // Profile & Jobs
   getProfile: () => request("/profile"),

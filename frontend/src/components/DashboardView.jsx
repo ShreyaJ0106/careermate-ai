@@ -180,7 +180,15 @@ export default function DashboardView({ jobs, onNavigate, onProfileUpdated }) {
 
       {subTab === "overview" && (
         loading && !dash ? (
-          <div className="card">Loading your learning overview...</div>
+          <div className="grid-4" aria-busy="true" aria-label="Loading dashboard metrics">
+            {[1, 2, 3, 4].map((n) => (
+              <div key={n} className="card">
+                <div className="skeleton" style={{ height: 14, width: "55%", marginBottom: 12 }} />
+                <div className="skeleton" style={{ height: 30, width: "45%", marginBottom: 8 }} />
+                <div className="skeleton" style={{ height: 12, width: "75%" }} />
+              </div>
+            ))}
+          </div>
         ) : (
           dash && (
             <div className="stack">

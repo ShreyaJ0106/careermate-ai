@@ -96,6 +96,46 @@ def _compute_top_slow_endpoints(db: Session, limit: int = 8) -> List[Dict[str, A
     return summary[:limit]
 
 
+def _build_7d_trends(db: Session, now: datetime) -> List[Dict[str, Any]]:
+    """Aggregate daily signups, /try runs, AI calls, and errors over the last 7 UTC days."""
+    today = now.date()
+    days = [today - timedelta(days=offset) for offset in range(6, -1, -1)]
+    since = datetime.combine(days[0], datetime.min.time(), tzinfo=timezone.utc)
+
+    buckets: Dict[str, Dict[str, Any]] = {
+        d.isoformat(): {
+            "date": d.isoformat(),
+            "label": d.strftime("%b %d"),
+            "signups": 0,
+            "try_runs": 0,
+            "ai_calls": 0,
+            "errors": 0,
+        }
+        for d in days
+    }
+
+    for (created_at,) in db.query(User.created_at).filter(User.created_at >= since).all():
+        if created_at:
+            key = created_at.date().isoformat()
+            if key in buckets:
+                buckets[key]["signups"] += 1
+
+    for ev in db.query(TelemetryEvent).filter(TelemetryEvent.created_at >= since).all():
+        if not ev.created_at:
+            continue
+        key = ev.created_at.date().isoformat()
+        if key not in buckets:
+            continue
+        if ev.name == "POST /api/dashboard/try-analyze":
+            buckets[key]["try_runs"] += 1
+        if ev.category == "ai":
+            buckets[key]["ai_calls"] += 1
+        if ev.status == "error":
+            buckets[key]["errors"] += 1
+
+    return list(buckets.values())
+
+
 @router.get("/overview")
 def get_admin_overview(
     admin_user: User = Depends(require_admin),
@@ -225,6 +265,7 @@ def get_admin_overview(
         "security_and_abuse": security_and_abuse,
         "learning_and_quality": learning_and_quality,
         "notion_sync_jobs": notion_sync_jobs,
+        "trends_7d": _build_7d_trends(db, now),
         "top_slow_endpoints": _compute_top_slow_endpoints(db),
         "feature_usage": feature_usage,
         "service_health": service_health,

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { api, getStoredToken, setStoredToken } from "./api";
+import AccountModal from "./components/AccountModal";
 import AdminDashboardView from "./components/AdminDashboardView";
 import DashboardView from "./components/DashboardView";
 import HomePage from "./components/HomePage";
@@ -27,6 +28,7 @@ export default function App() {
   const [jobs, setJobs] = useState([]);
   const [prepJobId, setPrepJobId] = useState("");
   const [copilotOpen, setCopilotOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
 
   const navItems = [
     { id: "dashboard", label: t("navDashboard") },
@@ -230,6 +232,9 @@ export default function App() {
           <button type="button" className="btn btn-sm" style={{ justifyContent: "center" }} onClick={() => setCopilotOpen(true)}>
             {t("askCopilot")}
           </button>
+          <button type="button" className="btn btn-secondary btn-sm" style={{ justifyContent: "center" }} onClick={() => setAccountOpen(true)}>
+            {t("accountSettings")}
+          </button>
           <button type="button" className="btn btn-secondary" style={{ justifyContent: "center" }} onClick={handleLogout}>
             {t("signOut")}
           </button>
@@ -255,6 +260,17 @@ export default function App() {
         {activeTab === "admin" && user?.role === "admin" && <AdminDashboardView />}
       </main>
       {copilotOpen && <StudyCopilot onClose={() => setCopilotOpen(false)} />}
+      {accountOpen && (
+        <AccountModal
+          user={user}
+          profile={profile}
+          onClose={() => setAccountOpen(false)}
+          onAccountUpdated={async (updatedUser) => {
+            setUser(updatedUser);
+            await loadCoreData();
+          }}
+        />
+      )}
     </div>
   );
 }

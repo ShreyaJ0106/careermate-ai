@@ -113,3 +113,44 @@ def test_strong_password_constraints_and_forgot_password_flow(client):
     )
     assert new_login.status_code == 200
     assert "access_token" in new_login.json()
+    headers = {"Authorization": f"Bearer {new_login.json()['access_token']}"}
+
+    # Update account full name
+    patched = client.patch("/api/auth/me", headers=headers, json={"full_name": "Reset User Updated"})
+    assert patched.status_code == 200
+    assert patched.json()["full_name"] == "Reset User Updated"
+
+    # Change password validation & update
+    wrong_curr = client.post(
+        "/api/auth/change-password",
+        headers=headers,
+        json={"current_password": "WrongPassword1!", "new_password": "BrandNewStrong1!"},
+    )
+    assert wrong_curr.status_code == 400
+
+    same_pw = client.post(
+        "/api/auth/change-password",
+        headers=headers,
+        json={"current_password": "UpdatedStrong99#", "new_password": "UpdatedStrong99#"},
+    )
+    assert same_pw.status_code == 400
+
+    weak_new = client.post(
+        "/api/auth/change-password",
+        headers=headers,
+        json={"current_password": "UpdatedStrong99#", "new_password": "weak"},
+    )
+    assert weak_new.status_code == 422
+
+    ok_change = client.post(
+        "/api/auth/change-password",
+        headers=headers,
+        json={"current_password": "UpdatedStrong99#", "new_password": "FinalStrong77$"},
+    )
+    assert ok_change.status_code == 200
+
+    final_login = client.post(
+        "/api/auth/login",
+        json={"email": "resetuser@careermate.ai", "password": "FinalStrong77$"},
+    )
+    assert final_login.status_code == 200

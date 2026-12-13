@@ -1,36 +1,19 @@
 import React, { useEffect, useState } from "react";
+import { api } from "../api";
 import { useI18n } from "../i18n";
 import AuthView from "./AuthView";
 import TryAnalyzer from "./TryAnalyzer";
-
-const FEATURES = [
-  {
-    badge: "Resume & ATS",
-    title: "Resume Match & ATS Analyzer",
-    desc: "Upload a PDF, DOCX, or TXT resume, get an instant 0–100 match score against any JD, spot critical gaps, and re-score edits.",
-  },
-  {
-    badge: "Skill Hub",
-    title: "AI Skill Improvement Hub",
-    desc: "Close missing skill gaps with 10 curated English & Hindi YouTube educators, hands-on practicals, and verification quizzes.",
-  },
-  {
-    badge: "Roadmap + Notion",
-    title: "Learning Roadmap & Notion Sync",
-    desc: "Generate a weekly study plan around your schedule and publish your finalized roadmap & career report directly to Notion.",
-  },
-  {
-    badge: "Practice",
-    title: "Mock Tests & AI Interviews",
-    desc: "Take job-specific MCQ, aptitude, coding, and scenario mock tests plus 1-on-1 HR, Technical, Behavioral & Managerial interviews.",
-  },
-];
 
 export default function HomePage({ initialView = "home", onAuthenticated }) {
   const { lang, setLang, t } = useI18n();
   const [view, setView] = useState(initialView); // home | try
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [initialAuthMode, setInitialAuthMode] = useState("register");
+
+  // Pre-warm hosted backend silently while the visitor reads the landing page
+  useEffect(() => {
+    api.wakeBackend();
+  }, []);
 
   useEffect(() => {
     if (!authModalOpen) return;
@@ -59,6 +42,13 @@ export default function HomePage({ initialView = "home", onAuthenticated }) {
       window.history.pushState({}, "", "/");
     }
   }
+
+  const features = [
+    { badge: t("feat1Badge"), title: t("feat1Title"), desc: t("feat1Desc") },
+    { badge: t("feat2Badge"), title: t("feat2Title"), desc: t("feat2Desc") },
+    { badge: t("feat3Badge"), title: t("feat3Title"), desc: t("feat3Desc") },
+    { badge: t("feat4Badge"), title: t("feat4Title"), desc: t("feat4Desc") },
+  ];
 
   const header = (
     <header className="site-header">
@@ -97,12 +87,12 @@ export default function HomePage({ initialView = "home", onAuthenticated }) {
             <span className="brand-name" style={{ color: "#ffffff" }}>Careermate</span>
           </div>
           <div className="site-footer-links">
-            <button type="button" onClick={goHome}>Home</button>
-            <button type="button" onClick={goTry}>Try free</button>
+            <button type="button" onClick={goHome}>{t("footerHome")}</button>
+            <button type="button" onClick={goTry}>{t("tryFree")}</button>
           </div>
         </div>
         <div className="site-footer-bottom">
-          © 2026 CareerMate AI. Built for job seekers everywhere.
+          {t("footerCopy")}
         </div>
       </div>
     </footer>
@@ -128,38 +118,29 @@ export default function HomePage({ initialView = "home", onAuthenticated }) {
                 <span className="landing-title-soft">{t("heroTitle2")}</span>
               </h1>
 
-              <p className="landing-lead">
-                The AI career preparation &amp; job application hub that keeps your search organized — with smart tools to help you apply smarter.
-              </p>
-
-              <p className="landing-sublead">
-                Feel in control when looking for a new job. Track applications, check resume match scores, build roadmaps in Notion, and land your dream role with confidence.
-              </p>
+              <p className="landing-lead">{t("heroLead")}</p>
+              <p className="landing-sublead">{t("heroSublead")}</p>
 
               <div className="landing-ctas">
                 <button type="button" className="landing-cta-white" onClick={goTry}>
-                  🚀 Try Free Match Analyzer
+                  🚀 {t("heroCtaPrimary")}
                 </button>
                 <a href="#how-it-works" className="landing-cta-glass">
-                  👀 See How It Works
+                  👀 {t("heroCtaSecondary")}
                 </a>
               </div>
 
-              <p className="landing-footnote">
-                No credit card required · Try the resume match analyzer without signing up
-              </p>
+              <p className="landing-footnote">{t("heroFootnote")}</p>
             </div>
           </section>
 
           <section id="how-it-works" className="landing-features">
             <div className="landing-features-inner">
-              <h2 className="landing-section-title">Everything you need in one clean workspace</h2>
-              <p className="landing-section-sub">
-                From resume match checking to skill mastery, weekly Notion roadmaps, and mock interviews.
-              </p>
+              <h2 className="landing-section-title">{t("featuresTitle")}</h2>
+              <p className="landing-section-sub">{t("featuresSub")}</p>
 
               <div className="landing-feature-grid">
-                {FEATURES.map((f) => (
+                {features.map((f) => (
                   <article key={f.title} className="landing-feature-card">
                     <span className="badge badge-info">{f.badge}</span>
                     <h3>{f.title}</h3>

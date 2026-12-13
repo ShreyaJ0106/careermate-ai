@@ -24,10 +24,20 @@ export default function TryAnalyzer({
   const [captchaToken, setCaptchaToken] = useState("");
   const [honeypot, setHoneypot] = useState("");
   const [loading, setLoading] = useState(false);
+  const [slowNotice, setSlowNotice] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const fileInputRef = useRef(null);
   const turnstileRef = useRef(null);
+
+  useEffect(() => {
+    if (!loading) {
+      setSlowNotice(false);
+      return;
+    }
+    const id = setTimeout(() => setSlowNotice(true), 4000);
+    return () => clearTimeout(id);
+  }, [loading]);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -258,10 +268,18 @@ export default function TryAnalyzer({
 
       {error && <div className="alert alert-error" role="alert">{error}</div>}
       {notice && <div className="alert alert-success" role="status" aria-live="polite">{notice}</div>}
+      {slowNotice && (
+        <div className="alert alert-info" role="status" aria-live="polite">
+          {t("wakingServer")}
+        </div>
+      )}
 
       {!result ? (
         <>
           <div className="try-divider">or use your own resume</div>
+          <p className="muted" style={{ fontSize: "0.78rem", margin: "0 0 0.75rem" }}>
+            {t("requiredLegend")}
+          </p>
 
           <form onSubmit={handleAnalyze} className="stack">
             <input

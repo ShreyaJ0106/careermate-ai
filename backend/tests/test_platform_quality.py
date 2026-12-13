@@ -49,6 +49,9 @@ def test_admin_rbac_and_overview_metrics(client, auth_headers, monkeypatch):
         assert "mock_test_avg_score_pct" in body["learning_and_quality"]
         assert "succeeded" in body["notion_sync_jobs"]
         assert isinstance(body["top_slow_endpoints"], list)
+        assert isinstance(body["trends_7d"], list)
+        assert len(body["trends_7d"]) == 7
+        assert body["trends_7d"][-1]["signups"] == 2
 
         # Admin can list/filter users, see per-user activity, and promote/demote another user
         users_resp = client.get("/api/admin/users", headers=admin_headers)
