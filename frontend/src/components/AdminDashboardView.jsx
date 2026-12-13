@@ -208,6 +208,21 @@ export default function AdminDashboardView() {
                   <div className="muted" style={{ fontSize: "0.8rem" }}>Daily Micro-Drills</div>
                   <div className="stat-value" style={{ fontSize: "1.35rem" }}>{learning.micro_drills_completed ?? 0}</div>
                 </div>
+                <div className="card-soft">
+                  <div className="muted" style={{ fontSize: "0.8rem" }}>Avg Latest ATS Score</div>
+                  <div className="stat-value" style={{ fontSize: "1.35rem" }}>{learning.avg_latest_ats_score ?? 0}%</div>
+                  <div className="muted" style={{ fontSize: "0.75rem" }}>{learning.resume_users_tracked ?? 0} users tracked</div>
+                </div>
+                <div className="card-soft">
+                  <div className="muted" style={{ fontSize: "0.8rem" }}>Avg ATS Improvement</div>
+                  <div className="stat-value" style={{ fontSize: "1.35rem" }}>
+                    {(learning.avg_ats_score_improvement ?? 0) >= 0 ? "+" : ""}
+                    {learning.avg_ats_score_improvement ?? 0} pts
+                  </div>
+                  <div className="muted" style={{ fontSize: "0.75rem" }}>
+                    Best: +{learning.best_ats_score_improvement ?? 0} pts
+                  </div>
+                </div>
               </div>
             </section>
 

@@ -215,6 +215,14 @@ export default function DashboardView({ jobs, onNavigate, onProfileUpdated }) {
                   </div>
                   <div className="muted" style={{ fontSize: "0.8rem" }}>
                     {dash.metrics.mock_tests_completed} tests · {dash.metrics.interviews_completed} interviews
+                    {dash.metrics.resume_versions_count > 0 && (
+                      <>
+                        {" · "}Latest ATS {dash.metrics.latest_ats_score}%
+                        {dash.metrics.resume_versions_count >= 2 && (
+                          <> ({dash.metrics.ats_score_improvement >= 0 ? "+" : ""}{dash.metrics.ats_score_improvement} pts)</>
+                        )}
+                      </>
+                    )}
                   </div>
                 </div>
               </section>

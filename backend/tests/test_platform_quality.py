@@ -158,3 +158,85 @@ def test_try_analyze_abuse_protection_and_turnstile(client, monkeypatch):
     finally:
         get_settings.cache_clear()
         rate_limiter.reset()
+
+
+def test_measured_ats_improvement_and_signup_tracking(client, auth_headers, monkeypatch):
+    jd_text = (
+        "Full Stack Developer role requiring Python, FastAPI, React, SQL, Docker, and Git. "
+        "Responsibilities include designing REST APIs, writing automated tests, optimizing database queries, "
+        "and deploying containerized services."
+    )
+
+    # Baseline v1 resume (weak structure, missing skills & quantified impact)
+    v1_resume = "Student looking for software job. Knows basic coding and HTML."
+    r1 = client.post(
+        "/api/dashboard/resume-ats",
+        headers=auth_headers,
+        json={
+            "role_title": "Full Stack Developer",
+            "job_description": jd_text,
+            "resume_text": v1_resume,
+            "save_to_profile": True,
+        },
+    )
+    assert r1.status_code == 200
+    v1_score = r1.json()["ats_score"]
+
+    # Optimized v2 resume (structured sections, matched role skills, action verbs, quantified metrics)
+    v2_resume = (
+        "Summary\n"
+        "Full Stack Developer experienced in Python, FastAPI, React, SQL, Docker, and Git.\n\n"
+        "Skills\n"
+        "Python, FastAPI, React, SQL, Docker, Git, REST APIs, Automated Testing\n\n"
+        "Experience & Projects\n"
+        "- Built and deployed a FastAPI + React web application with Docker, cutting API latency by 42%.\n"
+        "- Designed PostgreSQL/SQL schemas and implemented 25+ automated tests, improving release reliability by 35%.\n"
+        "- Engineered CI/CD workflows with Git and optimized database queries for 1,200+ daily requests.\n\n"
+        "Education\n"
+        "B.Tech in Computer Science (2022 - 2026)"
+    )
+    r2 = client.post(
+        "/api/dashboard/resume-ats",
+        headers=auth_headers,
+        json={
+            "role_title": "Full Stack Developer",
+            "job_description": jd_text,
+            "resume_text": v2_resume,
+            "save_to_profile": True,
+        },
+    )
+    assert r2.status_code == 200
+    v2_score = r2.json()["ats_score"]
+    improvement = round(v2_score - v1_score, 1)
+    assert improvement > 20.0
+    print(f"MEASURED_ATS: v1={v1_score}, v2={v2_score}, delta=+{improvement}")
+
+    dash = client.get("/api/dashboard", headers=auth_headers).json()
+    assert dash["metrics"]["resume_versions_count"] == 2
+    assert dash["metrics"]["baseline_ats_score"] == v1_score
+    assert dash["metrics"]["latest_ats_score"] == v2_score
+    assert dash["metrics"]["ats_score_improvement"] == improvement
+
+    monkeypatch.setenv("ADMIN_EMAILS", "admin2@careermate.ai")
+    get_settings.cache_clear()
+    try:
+        client.post(
+            "/api/auth/register",
+            json={
+                "email": "admin2@careermate.ai",
+                "full_name": "Admin Two",
+                "password": "StrongAdminPassword123!",
+            },
+        )
+        tok = client.post(
+            "/api/auth/login",
+            json={"email": "admin2@careermate.ai", "password": "StrongAdminPassword123!"},
+        ).json()["access_token"]
+        overview = client.get("/api/admin/overview", headers={"Authorization": f"Bearer {tok}"}).json()
+        assert overview["users"]["total"] == 2
+        assert overview["learning_and_quality"]["resume_users_tracked"] == 1
+        assert overview["learning_and_quality"]["avg_latest_ats_score"] == v2_score
+        assert overview["learning_and_quality"]["avg_ats_score_improvement"] == improvement
+        assert overview["learning_and_quality"]["best_ats_score_improvement"] == improvement
+    finally:
+        get_settings.cache_clear()

@@ -142,6 +142,21 @@ def get_admin_overview(
     interviews_completed = db.query(InterviewSession).filter(InterviewSession.status == "completed").count()
     interview_avg_score = db.query(func.avg(InterviewSession.overall_score)).filter(InterviewSession.status == "completed").scalar()
 
+    # Measured ATS score improvement across users with multiple saved ResumeVersions
+    all_versions = db.query(ResumeVersion).order_by(ResumeVersion.user_id.asc(), ResumeVersion.version_number.asc()).all()
+    versions_by_user: Dict[int, List[ResumeVersion]] = defaultdict(list)
+    for rv in all_versions:
+        versions_by_user[rv.user_id].append(rv)
+    latest_ats_scores = [float(items[-1].ats_score or 0.0) for items in versions_by_user.values() if items]
+    ats_deltas = [
+        round(float(items[-1].ats_score or 0.0) - float(items[0].ats_score or 0.0), 1)
+        for items in versions_by_user.values()
+        if len(items) >= 2
+    ]
+    avg_latest_ats = round(sum(latest_ats_scores) / len(latest_ats_scores), 1) if latest_ats_scores else 0.0
+    avg_ats_improvement = round(sum(ats_deltas) / len(ats_deltas), 1) if ats_deltas else 0.0
+    best_ats_improvement = round(max(ats_deltas), 1) if ats_deltas else 0.0
+
     learning_and_quality = {
         "skills_verified_mastered": skills_verified,
         "skill_assessments_passed": assessments_passed,
@@ -158,6 +173,10 @@ def get_admin_overview(
         "mock_test_avg_score_pct": round(float(mock_avg_score or 0.0), 1),
         "ai_interviews_completed": interviews_completed,
         "ai_interview_avg_score": round(float(interview_avg_score or 0.0), 1),
+        "resume_users_tracked": len(versions_by_user),
+        "avg_latest_ats_score": avg_latest_ats,
+        "avg_ats_score_improvement": avg_ats_improvement,
+        "best_ats_score_improvement": best_ats_improvement,
     }
 
     notion_sync_jobs = {

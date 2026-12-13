@@ -159,6 +159,16 @@ def get_learning_dashboard(db: Session, user_id: int) -> Dict[str, Any]:
     avg_test = round(sum(t.percentage for t in mock_tests) / len(mock_tests), 1) if mock_tests else 0.0
     avg_interview = round(sum(i.overall_score for i in interviews) / len(interviews), 1) if interviews else 0.0
 
+    resume_versions = (
+        db.query(ResumeVersion)
+        .filter(ResumeVersion.user_id == user_id)
+        .order_by(ResumeVersion.version_number.asc())
+        .all()
+    )
+    baseline_ats = round(float(resume_versions[0].ats_score), 1) if resume_versions else 0.0
+    latest_ats = round(float(resume_versions[-1].ats_score), 1) if resume_versions else 0.0
+    ats_improvement = round(latest_ats - baseline_ats, 1) if len(resume_versions) >= 2 else 0.0
+
     return {
         "profile": {
             "target_role": profile.target_role if profile else "Full Stack Developer",
@@ -181,6 +191,10 @@ def get_learning_dashboard(db: Session, user_id: int) -> Dict[str, Any]:
             "avg_mock_test_pct": avg_test,
             "interviews_completed": len(interviews),
             "avg_interview_score": avg_interview,
+            "resume_versions_count": len(resume_versions),
+            "baseline_ats_score": baseline_ats,
+            "latest_ats_score": latest_ats,
+            "ats_score_improvement": ats_improvement,
         },
         "skills": skill_rows,
         "completed_videos": [
