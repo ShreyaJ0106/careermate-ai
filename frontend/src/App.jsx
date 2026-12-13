@@ -37,9 +37,9 @@ export default function App() {
   ];
 
   useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
+    document.documentElement.setAttribute("data-theme", user ? theme : "light");
     localStorage.setItem("cm_theme", theme);
-  }, [theme]);
+  }, [theme, user]);
 
   useEffect(() => {
     const onOnline = () => setIsOffline(false);
@@ -138,8 +138,6 @@ export default function App() {
     return (
       <HomePage
         initialView={window.location.pathname === "/try" ? "try" : "home"}
-        theme={theme}
-        onToggleTheme={() => setTheme((prev) => (prev === "dark" ? "light" : "dark"))}
         onAuthenticated={handleAuthenticated}
       />
     );
@@ -196,20 +194,23 @@ export default function App() {
         </nav>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
-          <div style={{ display: "flex", gap: "0.4rem" }}>
+          <div className="sidebar-prefs">
+            <div className="theme-switch">
+              <span className="theme-switch-label">{t("darkMode")}</span>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={theme === "dark"}
+                aria-label="Toggle dark mode"
+                className={`switch-track ${theme === "dark" ? "on" : ""}`}
+                onClick={() => setTheme((prev) => (prev === "dark" ? "light" : "dark"))}
+              >
+                <span className="switch-thumb" />
+              </button>
+            </div>
             <button
               type="button"
               className="btn btn-secondary btn-sm"
-              style={{ flex: 1, justifyContent: "center" }}
-              aria-label="Toggle color theme"
-              onClick={() => setTheme((prev) => (prev === "dark" ? "light" : "dark"))}
-            >
-              {theme === "dark" ? t("lightMode") : t("darkMode")}
-            </button>
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm"
-              style={{ flex: 1, justifyContent: "center" }}
               aria-label="Switch interface language"
               onClick={() => setLang(lang === "hi" ? "en" : "hi")}
             >

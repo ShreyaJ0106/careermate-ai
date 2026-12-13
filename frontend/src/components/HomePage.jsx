@@ -26,7 +26,7 @@ const FEATURES = [
   },
 ];
 
-export default function HomePage({ initialView = "home", theme = "light", onToggleTheme, onAuthenticated }) {
+export default function HomePage({ initialView = "home", onAuthenticated }) {
   const { lang, setLang, t } = useI18n();
   const [view, setView] = useState(initialView); // home | try
   const [authModalOpen, setAuthModalOpen] = useState(false);
@@ -77,16 +77,6 @@ export default function HomePage({ initialView = "home", theme = "light", onTogg
           >
             {lang === "hi" ? "EN" : "हिंदी"}
           </button>
-          {onToggleTheme && (
-            <button
-              type="button"
-              className="btn-indigo-outline"
-              aria-label="Toggle color theme"
-              onClick={onToggleTheme}
-            >
-              {theme === "dark" ? t("lightMode") : t("darkMode")}
-            </button>
-          )}
           <button type="button" className="btn-indigo-outline" onClick={goTry}>
             {t("tryFree")}
           </button>
