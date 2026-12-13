@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 test("guest /try analyzer flow and signup into CareerMate workspace", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: /Job search is broken/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Dream job ahead/i })).toBeVisible();
 
   await page.getByRole("button", { name: /Try free/i }).click();
   await expect(page.getByRole("heading", { name: /Find out why you're not getting interviews/i })).toBeVisible();
