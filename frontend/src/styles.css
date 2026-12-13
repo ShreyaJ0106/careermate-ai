@@ -83,6 +83,25 @@
   border-color: var(--border);
 }
 
+[data-theme="dark"] .skill-list-btn:hover {
+  background: #253453;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .skill-list-btn.active {
+  background: rgba(99, 102, 241, 0.28);
+  border-color: rgba(129, 140, 248, 0.6);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .tab-btn {
+  color: var(--text-muted);
+}
+
+[data-theme="dark"] .tab-btn:hover {
+  color: #ffffff;
+}
+
 [data-theme="dark"] .tab-btn.active {
   background: var(--primary);
   color: #ffffff;
@@ -107,6 +126,7 @@
 [data-theme="dark"] .brand-name,
 [data-theme="dark"] .page-header h2,
 [data-theme="dark"] .card h3,
+[data-theme="dark"] .card h4,
 [data-theme="dark"] .try-title,
 [data-theme="dark"] .try-label,
 [data-theme="dark"] .field label,
@@ -115,10 +135,180 @@
   color: #f8fafc;
 }
 
+[data-theme="dark"] .stat-value {
+  color: #818cf8;
+}
+
+[data-theme="dark"] a {
+  color: #93c5fd;
+}
+
+[data-theme="dark"] code {
+  background: rgba(148, 163, 184, 0.14);
+  color: #e2e8f0;
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+
+[data-theme="dark"] th {
+  color: var(--text-muted);
+}
+
+[data-theme="dark"] .progress-bar {
+  background: #263554;
+}
+
+[data-theme="dark"] .switch-track {
+  background: #334155;
+}
+
+[data-theme="dark"] .modal-close {
+  background: var(--card-soft);
+  color: var(--text);
+  border-color: var(--border);
+}
+
 [data-theme="dark"] .btn-secondary {
   background: var(--card-soft);
   color: #e2e8f0;
   border-color: var(--border);
+}
+
+[data-theme="dark"] .btn-secondary:hover:not(:disabled) {
+  background: #263554;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .btn-danger {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+[data-theme="dark"] .badge-success,
+[data-theme="dark"] .pill-green {
+  background: var(--success-bg);
+  color: var(--success-text);
+  border-color: rgba(34, 197, 94, 0.32);
+}
+
+[data-theme="dark"] .badge-warning,
+[data-theme="dark"] .pill-amber {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+  border-color: var(--warning-border);
+}
+
+[data-theme="dark"] .badge-danger,
+[data-theme="dark"] .pill-red {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+[data-theme="dark"] .badge-info {
+  background: rgba(99, 102, 241, 0.22);
+  color: #c7d2fe;
+  border-color: rgba(129, 140, 248, 0.35);
+}
+
+[data-theme="dark"] .alert-info {
+  background: rgba(99, 102, 241, 0.16);
+  border-color: rgba(129, 140, 248, 0.35);
+  color: #c7d2fe;
+}
+
+[data-theme="dark"] .alert-warning {
+  background: var(--warning-bg);
+  border-color: var(--warning-border);
+  color: var(--warning-text);
+}
+
+[data-theme="dark"] .alert-error {
+  background: var(--danger-bg);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: var(--danger-text);
+}
+
+[data-theme="dark"] .alert-success {
+  background: var(--success-bg);
+  border-color: rgba(34, 197, 94, 0.38);
+  color: var(--success-text);
+}
+
+[data-theme="dark"] .seg-toggle {
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .seg-btn {
+  background: var(--card);
+  color: var(--text-muted);
+}
+
+[data-theme="dark"] .seg-btn:hover {
+  background: var(--card-soft);
+  color: var(--text);
+}
+
+[data-theme="dark"] .seg-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .dropzone:hover {
+  background: var(--card-soft);
+  border-color: var(--primary);
+}
+
+[data-theme="dark"] .dropzone-icon {
+  color: var(--text);
+  opacity: 0.7;
+}
+
+[data-theme="dark"] .try-analyze-btn {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .try-analyze-btn:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+[data-theme="dark"] .try-back-btn {
+  color: var(--text-muted);
+}
+
+[data-theme="dark"] .try-back-btn:hover {
+  color: #ffffff;
+}
+
+[data-theme="dark"] .score-box.amber,
+[data-theme="dark"] .verdict-banner.amber {
+  background: var(--warning-bg);
+  border-color: var(--warning-border);
+  color: var(--warning-text);
+}
+
+[data-theme="dark"] .score-box.green,
+[data-theme="dark"] .verdict-banner.green {
+  background: var(--success-bg);
+  border-color: rgba(34, 197, 94, 0.35);
+  color: var(--success-text);
+}
+
+[data-theme="dark"] .score-box.red,
+[data-theme="dark"] .verdict-banner.red {
+  background: var(--danger-bg);
+  border-color: rgba(239, 68, 68, 0.38);
+  color: var(--danger-text);
+}
+
+[data-theme="dark"] .teaser-blur {
+  background: var(--card);
+}
+
+[data-theme="dark"] .teaser-overlay {
+  background: rgba(15, 23, 42, 0.86);
 }
 
 * {
@@ -1059,6 +1249,8 @@ textarea:focus {
   font-size: 0.75rem;
   font-weight: 600;
   border: 1px solid transparent;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .badge-success {

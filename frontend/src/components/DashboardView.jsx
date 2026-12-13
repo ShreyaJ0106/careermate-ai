@@ -513,7 +513,7 @@ export default function DashboardView({ jobs, onNavigate, onProfileUpdated }) {
             <p className="muted">
               A ready-to-load Manifest V3 Chrome extension is included in the repository under <code>chrome-extension/</code>.
             </p>
-            <ol style={{ paddingLeft: "1.2rem", color: "#374151", fontSize: "0.9rem" }}>
+            <ol style={{ paddingLeft: "1.2rem", color: "var(--text-muted)", fontSize: "0.9rem" }}>
               <li>Open <code>chrome://extensions</code> in Chrome and enable <strong>Developer mode</strong>.</li>
               <li>Click <strong>Load unpacked</strong> and select the <code>CareerMate-AI/chrome-extension</code> folder.</li>
               <li>Open any job board posting and click the extension to send the JD straight into CareerMate AI.</li>

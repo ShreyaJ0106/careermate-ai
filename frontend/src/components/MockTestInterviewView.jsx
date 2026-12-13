@@ -609,7 +609,7 @@ export default function MockTestInterviewView({ jobs, initialJobId = "" }) {
                                   Passed {codingRuns[q.id].passed_count}/{codingRuns[q.id].total_count} test cases
                                 </strong>
                                 {codingRuns[q.id].results.map((r, idx) => (
-                                  <div key={idx} style={{ color: r.passed ? "#15803d" : "#b91c1c", marginTop: "0.2rem" }}>
+                                  <div key={idx} style={{ color: r.passed ? "var(--success-text, #15803d)" : "var(--danger-text, #b91c1c)", marginTop: "0.2rem" }}>
                                     {r.passed ? "✓" : "✕"} {r.name} {r.error ? `— ${r.error}` : !r.passed ? `(expected ${JSON.stringify(r.expected)}, got ${JSON.stringify(r.actual)})` : ""}
                                   </div>
                                 ))}

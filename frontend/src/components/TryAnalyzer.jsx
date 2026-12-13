@@ -340,7 +340,7 @@ export default function TryAnalyzer({
                     <polyline points="17 8 12 3 7 8" />
                     <line x1="12" y1="3" x2="12" y2="15" />
                   </svg>
-                  <div style={{ fontSize: "0.875rem", color: "#52525b" }}>
+                  <div style={{ fontSize: "0.875rem", color: "var(--text-muted)" }}>
                     {selectedFile ? (
                       <strong>Selected: {selectedFile.name}</strong>
                     ) : (
@@ -349,7 +349,7 @@ export default function TryAnalyzer({
                       </>
                     )}
                   </div>
-                  <div style={{ fontSize: "0.75rem", color: "#737373" }}>Max 5MB</div>
+                  <div style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>Max 5MB</div>
                   <input
                     ref={fileInputRef}
                     type="file"
@@ -483,7 +483,7 @@ export default function TryAnalyzer({
                     <div style={{ fontSize: "0.875rem", fontWeight: 600 }}>{result.verdict_label}</div>
                   </div>
 
-                  <p style={{ margin: 0, fontSize: "0.92rem", lineHeight: 1.65, color: "#1f2937", paddingTop: "0.25rem" }}>
+                  <p style={{ margin: 0, fontSize: "0.92rem", lineHeight: 1.65, color: "var(--text)", paddingTop: "0.25rem" }}>
                     {result.diagnostic_narrative}
                   </p>
                 </div>
@@ -549,7 +549,7 @@ export default function TryAnalyzer({
                         </div>
                       </div>
                       <div className="teaser-overlay">
-                        <div style={{ fontSize: "1rem", fontWeight: 600, color: "#0a0a0a", marginBottom: "0.35rem" }}>
+                        <div style={{ fontSize: "1rem", fontWeight: 600, color: "var(--text)", marginBottom: "0.35rem" }}>
                           {gapPills.length > 0
                             ? `You're missing ${gapPills.length} key skills — see exact fixes`
                             : "Unlock full ATS breakdown & resume editor"}

@@ -24,7 +24,7 @@ export function PasswordStrengthChecklist({ password }) {
         padding: "0.55rem 0.75rem",
         margin: "0.45rem 0 0",
         borderRadius: "8px",
-        background: "var(--surface-soft, rgba(99, 102, 241, 0.06))",
+        background: "var(--card-soft, rgba(99, 102, 241, 0.06))",
         fontSize: "0.78rem",
         display: "grid",
         gap: "0.22rem",
@@ -34,7 +34,7 @@ export function PasswordStrengthChecklist({ password }) {
         <li
           key={rule.id}
           style={{
-            color: rule.passed ? "var(--success, #16a34a)" : "var(--muted, #64748b)",
+            color: rule.passed ? "var(--success-text, #16a34a)" : "var(--text-muted, #64748b)",
             fontWeight: rule.passed ? 600 : 400,
           }}
         >
