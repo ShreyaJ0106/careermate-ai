@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "CareerMate AI — Analyze This Job",
+  "version": "1.0.0",
+  "description": "Clip any job description from the active tab and send it directly into CareerMate AI's Match Analyzer.",
+  "permissions": ["activeTab", "scripting"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Analyze This Job in CareerMate AI"
+  }
+}

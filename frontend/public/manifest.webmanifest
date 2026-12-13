@@ -1,0 +1,17 @@
+{
+  "name": "CareerMate AI",
+  "short_name": "CareerMate",
+  "description": "AI Skill Hub, Resume ATS Analyzer, Weekly Learning Roadmap with Notion Sync, and Mock Tests & AI Interviews.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "/careermate-logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}

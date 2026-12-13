@@ -1,0 +1,24 @@
+# Environment secrets & local databases
+.env
+**/.env
+backend/.env
+backend/*.db
+backend/*.sqlite*
+*.db
+*.sqlite*
+
+# Python virtualenvs & caches
+backend/.venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+**/.pytest_cache/
+
+# Node & Vite builds
+frontend/node_modules/
+frontend/dist/
+node_modules/
+dist/
+playwright-report/
+test-results/
