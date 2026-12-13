@@ -969,6 +969,35 @@ textarea:focus {
   box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
 }
 
+.password-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-input-wrap input::-ms-reveal,
+.password-input-wrap input::-ms-clear {
+  display: none;
+}
+
+.password-eye-btn {
+  position: absolute;
+  right: 0.45rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  padding: 0.25rem 0.35rem;
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.password-eye-btn:hover {
+  background: rgba(99, 102, 241, 0.1);
+}
+
 .badge {
   display: inline-flex;
   align-items: center;

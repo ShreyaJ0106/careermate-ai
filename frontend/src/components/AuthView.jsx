@@ -46,6 +46,32 @@ function PasswordStrengthChecklist({ password }) {
   );
 }
 
+function PasswordInput({ id, value, onChange, showPassword, onToggleShow, placeholder, minLength, required = true }) {
+  return (
+    <div className="password-input-wrap">
+      <input
+        id={id}
+        type={showPassword ? "text" : "password"}
+        required={required}
+        minLength={minLength}
+        value={value}
+        onChange={onChange}
+        placeholder={placeholder}
+        style={{ paddingRight: "2.65rem" }}
+      />
+      <button
+        type="button"
+        className="password-eye-btn"
+        aria-label={showPassword ? "Hide password" : "Show password"}
+        title={showPassword ? "Hide password" : "Show password"}
+        onClick={onToggleShow}
+      >
+        {showPassword ? "🙈" : "👁️"}
+      </button>
+    </div>
+  );
+}
+
 export default function AuthView({ onAuthenticated, embedded = false, initialMode = "login" }) {
   const [mode, setMode] = useState(initialMode); // login | register | forgot
   const [email, setEmail] = useState("");
@@ -250,21 +276,11 @@ export default function AuthView({ onAuthenticated, embedded = false, initialMod
                 </div>
 
                 <div className="field">
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                    <label htmlFor="new-password">New Secure Password</label>
-                    <button
-                      type="button"
-                      className="btn btn-secondary btn-sm"
-                      style={{ padding: "0.15rem 0.5rem", fontSize: "0.75rem" }}
-                      onClick={() => setShowPassword((v) => !v)}
-                    >
-                      {showPassword ? "Hide" : "Show"}
-                    </button>
-                  </div>
-                  <input
+                  <label htmlFor="new-password">New Secure Password</label>
+                  <PasswordInput
                     id="new-password"
-                    type={showPassword ? "text" : "password"}
-                    required
+                    showPassword={showPassword}
+                    onToggleShow={() => setShowPassword((v) => !v)}
                     minLength={8}
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
@@ -275,10 +291,10 @@ export default function AuthView({ onAuthenticated, embedded = false, initialMod
 
                 <div className="field">
                   <label htmlFor="confirm-password">Confirm New Password</label>
-                  <input
+                  <PasswordInput
                     id="confirm-password"
-                    type={showPassword ? "text" : "password"}
-                    required
+                    showPassword={showPassword}
+                    onToggleShow={() => setShowPassword((v) => !v)}
                     minLength={8}
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
@@ -343,44 +359,35 @@ export default function AuthView({ onAuthenticated, embedded = false, initialMod
             <div className="field">
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem" }}>
                 <label htmlFor="password" style={{ marginBottom: 0 }}>Password</label>
-                <div style={{ display: "flex", gap: "0.45rem", alignItems: "center" }}>
+                {mode === "login" && (
                   <button
                     type="button"
-                    className="btn btn-secondary btn-sm"
-                    style={{ padding: "0.15rem 0.5rem", fontSize: "0.75rem" }}
-                    onClick={() => setShowPassword((v) => !v)}
+                    onClick={() => switchMode("forgot")}
+                    style={{
+                      background: "none",
+                      border: "none",
+                      color: "var(--primary, #4f46e5)",
+                      cursor: "pointer",
+                      fontSize: "0.82rem",
+                      fontWeight: 600,
+                      padding: 0,
+                    }}
                   >
-                    {showPassword ? "Hide" : "Show"}
+                    Forgot password?
                   </button>
-                  {mode === "login" && (
-                    <button
-                      type="button"
-                      onClick={() => switchMode("forgot")}
-                      style={{
-                        background: "none",
-                        border: "none",
-                        color: "var(--primary, #4f46e5)",
-                        cursor: "pointer",
-                        fontSize: "0.82rem",
-                        fontWeight: 600,
-                        padding: 0,
-                      }}
-                    >
-                      Forgot password?
-                    </button>
-                  )}
-                </div>
+                )}
               </div>
-              <input
-                id="password"
-                type={showPassword ? "text" : "password"}
-                required
-                minLength={mode === "register" ? 8 : 1}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder={mode === "register" ? "Min 8 chars, upper, lower, number & symbol" : "Enter your password"}
-                style={{ marginTop: "0.35rem" }}
-              />
+              <div style={{ marginTop: "0.35rem" }}>
+                <PasswordInput
+                  id="password"
+                  showPassword={showPassword}
+                  onToggleShow={() => setShowPassword((v) => !v)}
+                  minLength={mode === "register" ? 8 : 1}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder={mode === "register" ? "Min 8 chars, upper, lower, number & symbol" : "Enter your password"}
+                />
+              </div>
               {mode === "register" && <PasswordStrengthChecklist password={password} />}
             </div>
 
